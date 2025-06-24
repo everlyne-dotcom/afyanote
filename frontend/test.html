@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AfyaNote - Test Page</title>
+</head>
+<body>
+    <h1>AfyaNote System Test</h1>
+    <p>If you can see this page, the frontend is working.</p>
+    
+    <h2>Backend Test</h2>
+    <button onclick="testBackend()">Test Backend Connection</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testBackend() {
+            try {
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = `<p style="color:green;">✅ Backend working: ${data.message}</p>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<p style="color:red;">❌ Backend error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
