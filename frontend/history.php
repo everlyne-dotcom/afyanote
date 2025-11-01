@@ -2,16 +2,13 @@
 <html>
 <head>
     <title>Patient History - AfyaNote</title>
-    <style>
-        body { font-family: Arial; padding: 20px; }
-        .history { background: #f8f9fa; padding: 15px; margin: 20px 0; }
-        .consultation { border: 1px solid #ddd; margin: 10px 0; padding: 10px; }
-        .back-btn { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Patient History</h1>
-    <a href="index.php" class="back-btn">← Back to Dashboard</a>
+    <div class="container">
+        <h1>Patient History</h1>
+        <div class="section">
+            <a href="index.php" class="back-btn">← Back to Dashboard</a>
     
     <?php
     if (isset($_GET['patient_id'])) {
@@ -29,11 +26,32 @@
             echo "<p>Age: " . ($patient['age'] ?: 'N/A') . "</p>";
             
             echo "<h3>Consultation History:</h3>";
-            foreach($consultations as $consultation) {
-                echo "<div class='consultation'>";
-                echo "<p><strong>Date:</strong> " . date('Y-m-d H:i:s', strtotime($consultation['created_at'])) . "</p>";
-                echo "<p><strong>Summary:</strong> {$consultation['summary']}</p>";
-                echo "</div>";
+            if (empty($consultations)) {
+                echo "<p>No consultations recorded yet.</p>";
+            } else {
+                foreach($consultations as $consultation) {
+                    echo "<div class='consultation'>";
+                    echo "<p><strong>Date:</strong> " . date('Y-m-d H:i:s', strtotime($consultation['created_at'])) . "</p>";
+                    
+                    if (!empty($consultation['speaker_transcript'])) {
+                        echo "<p><strong>Conversation:</strong></p>";
+                        echo "<div class='transcript'>{$consultation['speaker_transcript']}</div>";
+                    }
+                    
+                    if (!empty($consultation['symptoms'])) {
+                        echo "<p><strong>Patient Symptoms:</strong> {$consultation['symptoms']}</p>";
+                    }
+                    
+                    if (!empty($consultation['prescription'])) {
+                        echo "<p><strong>Doctor's Prescription:</strong> {$consultation['prescription']}</p>";
+                    }
+                    
+                    if (!empty($consultation['summary'])) {
+                        echo "<p><strong>Consultation Summary:</strong> {$consultation['summary']}</p>";
+                    }
+                    
+                    echo "</div>";
+                }
             }
             echo "</div>";
         } else {
@@ -41,5 +59,7 @@
         }
     }
     ?>
+        </div>
+    </div>
 </body>
 </html>

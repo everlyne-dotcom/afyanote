@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from .routes.patient import router as patient_router
+from .routes.doctor import router as doctor_router
 
 app = FastAPI(title="AfyaNote - Patient Consultation System")
 
@@ -14,6 +15,7 @@ app.add_middleware(
 )
 
 app.include_router(patient_router, prefix="/api")
+app.include_router(doctor_router, prefix="/api")
 
 @app.get("/")
 async def root():

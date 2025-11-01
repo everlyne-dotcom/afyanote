@@ -54,9 +54,11 @@ class Database:
                     patient_id VARCHAR(8),
                     audio_file VARCHAR(255),
                     transcript TEXT,
+                    speaker_transcript TEXT,
                     summary TEXT,
                     prescription TEXT,
                     pdf_path VARCHAR(255),
+                    symptoms TEXT,
                     session_date DATE,
                     session_time TIME,
                     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -70,3 +72,6 @@ class Database:
             print(f"Database initialization error: {e}")
 
 db = Database()
+
+def get_db_connection():
+    return db.get_connection()

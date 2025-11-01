@@ -1,15 +1,18 @@
+<?php
+// Check if accessing admin panel
+if (isset($_GET['admin'])) {
+    header('Location: admin_panel.php');
+    exit;
+}
+// Otherwise redirect to login system
+header('Location: login.php');
+exit;
+?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>AfyaNote - Patient Consultation System</title>
-    <style>
-        body { font-family: Arial; padding: 20px; }
-        .section { border: 1px solid #ccc; padding: 20px; margin-bottom: 30px; }
-        input, select, button { margin: 5px; padding: 8px; }
-        .patient-card { border: 1px solid #eee; margin: 10px 0; padding: 15px; }
-        .history { background: #f8f9fa; padding: 15px; margin-top: 20px; }
-        .consultation { border: 1px solid #ddd; margin: 10px 0; padding: 10px; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
     <script>
         let mediaRecorder;
         let audioChunks = [];
@@ -96,7 +99,8 @@
     </script>
 </head>
 <body>
-    <h1>AfyaNote - Patient Consultation System</h1>
+    <div class="container">
+        <h1>AfyaNote - Patient Consultation System</h1>
 
     <!-- Patient Registration -->
     <div class="section">
@@ -108,7 +112,7 @@
             <input type="text" name="symptoms" placeholder="Symptoms">
             <button type="submit" id="register_btn">Register Patient</button>
         </form>
-        <div id="loading" style="display:none; color:blue;">⏳ Registering patient...</div>
+        <div id="loading" class="loading" style="display:none;">⏳ Registering patient...</div>
     </div>
 
     <!-- Live Audio Recording -->
@@ -170,7 +174,7 @@
                         echo "<p>Created: " . date('Y-m-d H:i:s', strtotime($patient['created_at'])) . "</p>";
                         echo "<form method='POST' action='send_medication.php' style='display:inline'>";
                         echo "<input type='hidden' name='patient_id' value='{$patient['id']}'>";
-                        echo "<button type='submit' style='background:#25D366;color:white;border:none;padding:5px 10px'>📱 Send Medication</button>";
+                        echo "<button type='submit' class='whatsapp-btn'>📱 Send Medication</button>";
                         echo "</form>";
                         echo "</div>";
                     }
@@ -178,12 +182,13 @@
                     echo "<p>No patients found.</p>";
                 }
             } else {
-                echo "<p style='color:red;'>⚠️ Backend server not available. Please start the backend server.</p>";
+                echo "<p class='error'>⚠️ Backend server not available. Please start the backend server.</p>";
             }
         } catch (Exception $e) {
-            echo "<p style='color:red;'>Error loading patient data: " . $e->getMessage() . "</p>";
+            echo "<p class='error'>Error loading patient data: " . $e->getMessage() . "</p>";
         }
         ?>
+    </div>
     </div>
 </body>
 </html>

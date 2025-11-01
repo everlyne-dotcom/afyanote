@@ -48,9 +48,10 @@ async def upload_audio(patient_id: str, audio: UploadFile = File(...)):
         content = await audio.read()
         buffer.write(content)
     
-    # Process audio: transcribe, extract prescription, generate summary
+    # Process audio: transcribe, extract prescription, symptoms, generate summary
     transcript = transcription_service.transcribe_audio(audio_path)
     prescription = transcription_service.extract_prescription(transcript)
+    symptoms = transcription_service.extract_symptoms(transcript)
     summary = transcription_service.generate_summary(transcript)
     
     # Create PDF report
@@ -63,7 +64,8 @@ async def upload_audio(patient_id: str, audio: UploadFile = File(...)):
         transcript=transcript,
         summary=summary,
         prescription=prescription,
-        pdf_path=pdf_path
+        pdf_path=pdf_path,
+        symptoms=symptoms
     )
     storage.save_consultation(consultation)
     

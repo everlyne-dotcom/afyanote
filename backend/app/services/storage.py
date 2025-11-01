@@ -48,8 +48,8 @@ class MySQLStorage:
             conn = db.get_connection()
             cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO consultations (id, patient_id, audio_file, transcript, summary, prescription, pdf_path, session_date, session_time) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
-                (consultation.id, consultation.patient_id, consultation.audio_file, consultation.transcript, consultation.summary, consultation.prescription, consultation.pdf_path, consultation.session_datetime.date(), consultation.session_datetime.time())
+                "INSERT INTO consultations (id, patient_id, audio_file, transcript, combined_transcript, summary, prescription, pdf_path, symptoms, session_date, session_time) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                (consultation.id, consultation.patient_id, consultation.audio_file, consultation.transcript, consultation.transcript, consultation.summary, consultation.prescription, consultation.pdf_path, consultation.symptoms, consultation.session_datetime.date(), consultation.session_datetime.time())
             )
             cursor.close()
             conn.close()
